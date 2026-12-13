@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lee County Roleplay</title>
+<meta name="description" content="Lee County Roleplay is an Emergency Response: Liberty County (ER:LC) community. Join as police, sheriff, fire, EMS, dispatch, DOT or civilian.">
+<link rel="icon" href="logo.png" type="image/png">
+<style>
+  :root{--bg:#3a9d66;--dark:#14532d;--deep:#0a321c;--panel:rgba(10,50,28,.38);--text:#fff;--soft:#d9f2e3;--gold:#f6d365}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+
+  header{background:var(--bg);position:sticky;top:0;z-index:10;border-bottom:2px solid rgba(255,255,255,.35)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:1.35rem;white-space:nowrap}
+  .brand img{display:block;height:28px;width:auto}
+  nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+  nav a{text-decoration:none;color:var(--soft);font-weight:600}
+  nav a:hover{color:#fff;text-decoration:underline}
+
+  .hero{display:flex;justify-content:center;align-items:center;padding:170px 20px;overflow-x:clip;overflow-y:visible;text-align:center}
+  .hero .inner{position:relative;z-index:0;max-width:600px}
+  .hero .inner::before{
+    content:"";position:absolute;z-index:-1;left:50%;top:50%;
+    width:min(780px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+    background:radial-gradient(circle,rgba(10,50,28,.78) 0%,rgba(10,50,28,.62) 20%,rgba(10,50,28,.40) 40%,rgba(10,50,28,.18) 55%,rgba(10,50,28,.06) 64%,rgba(10,50,28,0) 70%);
+  }
+  .hero h1{margin:0 0 14px;font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.12;font-weight:800}
+  .hero p{margin:0 auto 28px;color:var(--soft);font-size:1.15rem;max-width:46ch}
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;background:#fff;color:var(--dark);border:2px solid #fff}
+  .btn.alt{background:transparent;color:#fff}
+  .btn:hover{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+
+  .btn.discord{display:inline-flex;align-items:center;gap:10px;background:#5865F2;border-color:#5865F2;color:#fff}
+  .btn.discord:hover{background:#4752C4;border-color:#4752C4;color:#fff}
+  .dicon{width:22px;height:22px;flex:none}
+  section{padding:64px 0;border-top:2px solid rgba(255,255,255,.35)}
+  section.dark{background:none}
+  h2{margin:0 0 10px;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15}
+  .lead{color:var(--soft);max-width:58ch;margin:0 0 30px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:var(--dark);border-radius:14px;padding:22px;border-top:5px solid var(--c,var(--gold))}
+  .card h3{margin:0 0 6px;font-size:1.25rem}
+  .card p{margin:0;color:var(--soft);font-size:.97rem}
+
+  .rules{max-width:680px;margin:0;padding-left:24px}
+  .rules li{padding:9px 0 9px 6px;border-bottom:1px solid rgba(255,255,255,.2)}
+  .rules li::marker{color:var(--gold);font-weight:700}
+
+  .join{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px;align-items:start}
+  .code{display:inline-block;background:var(--dark);border:2px dashed var(--gold);border-radius:10px;padding:10px 22px;font-size:1.7rem;font-weight:800;letter-spacing:.1em}
+  .steps{margin:0;padding-left:22px}
+  .steps li{margin-bottom:10px}
+
+  footer{background:var(--bg);border-top:2px solid rgba(255,255,255,.35);text-align:center;padding:26px 20px;color:var(--soft)}
+  footer p{margin:4px 0}
+  footer small{display:block;opacity:.75;font-size:.82rem;max-width:60ch;margin:8px auto 0}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  button.btn{font:inherit;font-weight:700;cursor:pointer}
+  dialog{border:0;border-radius:16px;padding:28px;background:var(--dark);color:#fff;width:calc(100% - 32px);max-height:92vh;overflow:auto}
+  dialog::backdrop{background:rgba(0,0,0,.55)}
+  #contactDlg{max-width:560px}
+  #thanksDlg{max-width:420px;text-align:center}
+  dialog h2{margin:0 0 8px;font-size:1.7rem}
+  dialog .lead{margin:0 0 20px}
+  .back{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;cursor:pointer;margin-bottom:14px}
+  .back:hover{background:rgba(255,255,255,.28)}
+  .back svg{width:22px;height:22px}
+  dialog label{display:block;font-weight:700;margin:16px 0 6px}
+  dialog label span{color:var(--gold)}
+  dialog input,dialog textarea{width:100%;padding:12px 14px;border-radius:10px;border:2px solid transparent;background:var(--deep);color:#fff;font:inherit}
+  dialog input::placeholder,dialog textarea::placeholder{color:#9cc7ad}
+  dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--gold)}
+  dialog textarea{min-height:150px;resize:vertical}
+  dialog .send{margin-top:22px;padding:13px 28px;border-radius:999px;border:2px solid #fff;background:#fff;color:var(--dark);font:inherit;font-weight:700;cursor:pointer}
+  dialog .send:hover,.actions a:hover,.actions button:hover{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+  .hp{position:absolute;left:-9999px}
+  .actions{display:flex;flex-direction:column;gap:10px}
+  .actions a,.actions button{display:block;padding:12px 20px;border-radius:999px;border:2px solid #fff;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;background:#fff;color:var(--dark)}
+  .actions .alt{background:transparent;color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.png" alt="">Lee County Roleplay</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#discord">Discord</a></li>
+        <li><a href="#rules">Rules</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="inner">
+      <h1>Welcome to Lee County Roleplay!</h1>
+      <p>A friendly, serious roleplay community for Emergency Response: Liberty County on Roblox. Pick a department, go on duty and make some stories.</p>
+      <div class="btns">
+        <a class="btn discord" href="https://discord.gg/saWa9nfY2m"><svg class="dicon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Join our Discord</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about" class="dark">
+    <div class="wrap">
+      <h2>About us</h2>
+      <p class="lead">Lee County Roleplay is a community server for ER:LC players who want realistic, fair and fun sessions. Whether you want to chase suspects, fight fires or just cruise around town, there is a place for you here.</p>
+      <p class="lead" style="margin-bottom:0">Our staff run regular sessions, keep the rules fair for everyone and help new players get started.</p>
+    </div>
+  </section>
+
+  <section id="discord">
+    <div class="wrap" style="text-align:center">
+      <h2>Join our Discord</h2>
+      <p class="lead" style="margin-left:auto;margin-right:auto">Our Discord is where you'll find session announcements, applications, support tickets and the rest of the community. Join to get started.</p>
+      <a class="btn discord" href="https://discord.gg/saWa9nfY2m"><svg class="dicon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Join the Discord</a>
+    </div>
+  </section>
+
+  <section id="rules" class="dark">
+    <div class="wrap">
+      <h2>Server rules</h2>
+      <p class="lead">The short version. The full rules are in our Discord.</p>
+      <ol class="rules">
+        <li>Respect everyone. No harassment, hate speech or toxicity.</li>
+        <li>Stay in character and follow Fear RP and the New Life Rule.</li>
+        <li>No Random Death Match (RDM) or Vehicle Death Match (VDM).</li>
+        <li>No fail roleplay, exploiting or glitching.</li>
+        <li>Listen to staff. Appeal decisions in a ticket, not in game chat.</li>
+        <li>Follow the Roblox Terms of Service at all times.</li>
+      </ol>
+    </div>
+  </section>
+
+
+  <section id="contact">
+    <div class="wrap" style="text-align:center">
+      <h2>Contact us</h2>
+      <p class="lead" style="margin-left:auto;margin-right:auto">Have a question, a report or an idea? Send us a message and our staff will get back to you.</p>
+      <button class="btn" type="button" id="openContact">Contact us</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; Lee County Roleplay I Made by Stormy11232</p>
+</footer>
+<dialog id="contactDlg" aria-labelledby="contactTitle">
+  <button type="button" class="back" id="closeContact" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+  <h2 id="contactTitle">Contact us</h2>
+  <p class="lead">Fill in the form and we'll get back to you by email. All fields are required.</p>
+  <form id="contactForm" method="POST">
+    <input type="hidden" name="access_key" value="79a18bb4-2509-4b7e-9ce8-bf321f8e5d79">
+    <input type="hidden" name="from_name" value="Lee County Roleplay website">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label for="email">Your Email address <span>*</span></label>
+    <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+    <label for="subject">Subject <span>*</span></label>
+    <input id="subject" name="subject" type="text" required placeholder="What is this about?">
+    <label for="message">Message <span>*</span></label>
+    <textarea id="message" name="message" required placeholder="Write your message here"></textarea>
+    <button type="submit" class="send" id="sendBtn">Send message</button>
+    <p id="err" role="alert" style="color:#ffd5d5;margin:14px 0 0" hidden>Sorry, your message could not be sent. Please try again.</p>
+  </form>
+</dialog>
+
+<dialog id="thanksDlg" aria-labelledby="thanksTitle">
+  <h2 id="thanksTitle">Message sent</h2>
+  <p class="lead">Thanks for contacting us. We'll reply to the email address you gave as soon as we can.</p>
+  <div class="actions">
+    <button type="button" id="goHome">Back to the home page</button>
+    <button type="button" class="alt" id="again">Contact us again</button>
+  </div>
+</dialog>
+<script>
+  var cd=document.getElementById("contactDlg"), td=document.getElementById("thanksDlg"),
+      form=document.getElementById("contactForm"), err=document.getElementById("err"), btn=document.getElementById("sendBtn");
+  document.getElementById("openContact").addEventListener("click",function(){cd.showModal();});
+  document.getElementById("closeContact").addEventListener("click",function(){cd.close();});
+  form.addEventListener("submit",function(e){
+    e.preventDefault(); err.hidden=true; btn.disabled=true;
+    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify(Object.fromEntries(new FormData(form)))})
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if(!d.success) throw new Error(); form.reset(); cd.close(); td.showModal(); })
+    .catch(function(){ err.hidden=false; })
+    .finally(function(){ btn.disabled=false; });
+  });
+  document.getElementById("goHome").addEventListener("click",function(){ td.close(); window.scrollTo({top:0}); });
+  document.getElementById("again").addEventListener("click",function(){ td.close(); cd.showModal(); });
+</script>
+</body>
+</html>
